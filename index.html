@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Particles</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+        }
+      }
+    </script>
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <video id="input-video" style="display:none;"></video>
+    
+    <!-- UI Overlay -->
+    <div id="ui-panel">
+        <h1>Particle Control</h1>
+        <div class="control-group">
+            <label>Shape</label>
+            <select id="shape-select">
+                <option value="heart">Heart</option>
+                <option value="flower">Flower</option>
+                <option value="saturn">Saturn</option>
+                <option value="spiral">Spiral (Abstract)</option>
+                <option value="fireworks">Fireworks</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Color</label>
+            <input type="color" id="color-picker" value="#ff0055">
+        </div>
+        <button id="fullscreen-btn">Toggle Fullscreen</button>
+        <div id="status">Hand Tracking: Initializing...</div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
